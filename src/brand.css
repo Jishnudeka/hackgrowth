@@ -1,0 +1,4 @@
+/* Logo: one colour, the name in the site's serif */
+.brand{font:400 28px/1 var(--serif);font-optical-sizing:auto;letter-spacing:-.035em;gap:10px;color:#fff}.brand em{font-weight:620;letter-spacing:-.03em}.brand svg{width:36px;height:36px}
+.brand span{transform:translateY(.05em)}
+@media(max-width:860px){.brand{font-size:clamp(17px,4.85vw,25px);gap:6px}.brand svg{width:29px;height:29px}}

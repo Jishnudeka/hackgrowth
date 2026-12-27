@@ -1,0 +1,8 @@
+[
+  { "name": "ByteAsk", "src": "https://hackyard.org/build2026-assets/byteask-logo.svg", "text": true },
+  { "name": "Agent37", "src": "https://hackyard.org/build2026-assets/agent37.png", "text": true, "invert": true },
+  { "name": "BenQ", "src": "https://hackyard.org/build2026-assets/benq.svg" },
+  { "name": "Adaption Labs", "src": "https://hackyard.org/partners/adaption-mark.svg", "text": true },
+  { "name": "ElevenLabs", "src": "https://hackyard.org/build2026-assets/elevenlabs-logo-white.svg" },
+  { "name": "Render", "src": "https://hackyard.org/build2026-assets/render.svg", "text": true }
+]

@@ -1,0 +1,19 @@
+/* Launch offer: longer headline, intro line, monthly add-on, form notes. Loads last */
+.first h1{font-size:clamp(56px,6.9vw,146px);line-height:.96}
+.first .lead{max-width:33em;margin:clamp(20px,3vh,34px) 0 0;font-size:clamp(19px,1.5vw,25px);line-height:1.35;font-weight:450;letter-spacing:-.015em;color:#E4E9F8;text-wrap:balance}
+.first .feet{margin:clamp(20px,3vh,34px) 0}
+.intro p{margin:0 auto;max-width:20em;font:300 clamp(34px,4.4vw,88px)/1.06 var(--serif);font-optical-sizing:auto;letter-spacing:-.04em;text-align:center;text-wrap:balance}.intro em{font-weight:520}
+.addon{margin:0;max-width:30em;font-size:clamp(20px,1.7vw,28px);line-height:1.35;color:var(--soft)}
+#monthly .promise{margin:clamp(40px,4.4vw,76px) 0 clamp(26px,2.4vw,40px)}#monthly .promise p.big{font-size:clamp(40px,5.2vw,100px);line-height:1}
+.optional::after{content:" (optional)";font-weight:450}
+textarea{width:100%;min-height:124px;padding:15px 16px;border:0;border-radius:28px;corner-shape:squircle;resize:vertical;color:#fff;font:400 18px/1.4 Inter,sans-serif;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:box-shadow .25s,background .25s}
+textarea:focus{outline:0;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 2px var(--sky),0 0 0 5px rgba(92,139,255,.3)}
+.brand img{height:36px;width:auto;flex:none}
+@media(max-width:860px){
+ .first h1{font-size:clamp(42px,12vw,104px)}
+ .lines p.mid{font-size:min(15.4vw,128px)}
+ .brand img{height:29px}#monthly .promise p.big{font-size:clamp(38px,10.6vw,88px)}
+}
+.first .mark{margin-left:.1em}.first .mark .pen{left:-4.5%;width:109%}
+nav,nav.solid,nav:has([open]){padding-right:30px}
+@media(max-width:860px){nav,nav.solid,nav:has([open]){padding-right:16px}}

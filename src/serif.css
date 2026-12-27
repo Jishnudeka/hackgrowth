@@ -1,0 +1,43 @@
+/* Editorial type: a light, sharp serif, one bold italic, and an orange pen. Loads last */
+@font-face{font-family:Newsreader;src:url(/fonts/serif.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/fonts/serif-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+:root{--serif:Newsreader,"Iowan Old Style",Georgia,serif}
+h1,h2,.lines p,.promise p.big,.card .big,.steps .n,.steps h3,.now b,.tile:first-child h3,.lines p.mid{font-family:var(--serif);font-weight:300;font-optical-sizing:auto;font-variant-numeric:lining-nums;letter-spacing:-.045em;word-spacing:0}
+h1 em,h2 em,.lines em,.promise em,.steps h3 em{font-style:italic;font-weight:560;letter-spacing:-.04em}
+h1{line-height:.94}h2{font-size:clamp(58px,10.4vw,196px);line-height:.92}
+.open h2,.jobpage .step h2{font-size:clamp(44px,4vw,72px);font-weight:400;line-height:.95}
+
+/* The pen: a circle round one word, a loop to the button */
+.mark{position:relative;display:inline-block;font-style:normal;font-weight:430;white-space:nowrap;isolation:isolate}
+.pen{position:absolute;overflow:visible;fill:none;stroke:#FF5A1F;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.mark .pen{z-index:-1;left:-7.5%;top:-6%;width:114%;height:118%;stroke-width:9}
+.pen path{stroke-dasharray:1;stroke-dashoffset:0}
+.js .pen path{animation:draw 1.7s cubic-bezier(.6,.05,.2,1) both paused;animation-delay:var(--w,.5s)}.js .pen path+path{animation-duration:.5s;animation-delay:calc(var(--w,.5s) + 1.35s)}
+.js .first .pen path,.js .jobs .pen path,.js .in .pen path{animation-play-state:running}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}4%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+
+/* Opening */
+.first h1{font-size:clamp(58px,8.7vw,182px);max-width:none}h1 span{overflow:visible;padding:0;margin:0}h1 .mark{--w:2.1s}
+.first .btns{position:relative}.first .pen.loop{--w:3s;right:calc(100% + 22px);top:-92px;width:clamp(96px,8vw,136px);stroke-width:8}
+.rotate{font-weight:700;letter-spacing:-.045em}
+.fact b{font-family:var(--sans)}
+
+.lines p{font-size:clamp(46px,9.4vw,196px);line-height:.95}.lines p.mid{font-size:clamp(72px,14vw,290px)}
+.card .big{font-size:clamp(104px,11vw,210px);letter-spacing:-.06em}
+.steps .n{font-style:italic;font-weight:300;color:#FF7A3D}.steps h3{font-size:clamp(56px,6.2vw,112px);font-weight:300;line-height:.95}
+.promise p.big{font-size:clamp(52px,8.4vw,160px);line-height:.95}.promise .big em{display:block;font-size:.78em;line-height:1;margin-top:.16em}.promise .mark{margin:0 .16em}.promise .mark .pen{stroke:#FF8A4C;stroke-width:15}
+.tile:first-child h3{font-size:clamp(60px,7.4vw,136px);font-weight:300;line-height:.9}
+.tile h3,.feeds h3{font-weight:700}
+.watch h2{margin:0 auto;text-align:center}.now b{font-weight:400;letter-spacing:-.035em}.now{font-size:clamp(28px,3.1vw,54px);line-height:1.05}
+.note h2{font-size:clamp(52px,9vw,172px);line-height:.94;max-width:10em}
+.sec>.close>h2{font-size:clamp(60px,8.6vw,164px);line-height:.93}.close em{display:block}
+.close h2 .pen.loop{position:static;display:block;width:clamp(100px,11vw,190px);margin:28px 0 0 1.6em;stroke-width:8}
+
+@media(max-width:860px){
+ .first h1{font-size:clamp(52px,16.6vw,142px)}h2,.sec>.close>h2{font-size:clamp(58px,17.4vw,142px)}.note h2{font-size:clamp(52px,15.4vw,124px)}
+ .jobs h1{font-size:clamp(52px,17vw,142px)}
+ .first .pen.loop{right:auto;left:-38px;top:-64px;width:46px;stroke-width:13}
+ .promise p.big{font-size:clamp(50px,15vw,122px)}.tile:first-child h3{font-size:68px}.steps h3{font-size:64px}
+ .lines p{font-size:min(12vw,84px)}.lines p.mid{font-size:min(20vw,140px)}
+ .close h2 .pen.loop{width:92px;margin:14px 0 -6px 1.2em}
+}

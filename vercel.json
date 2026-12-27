@@ -1,0 +1,4 @@
+{
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/cover/:id/:file", "destination": "https://i.ytimg.com/vi/:id/:file" }]
+}

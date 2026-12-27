@@ -1,0 +1,51 @@
+/* Quiet layer: one grainy gradient, no boxes, few moving things. Loads last */
+:root{--grain:url(/grain.png) 0 0/190px;--dawn:#FF6F1F 0%,#FF8F4D 13%,#FFD0B0 20%,#9DBBFF 28%,#2D63FF 40%,#0A22D6 55%,#060F5E 71%,#050507 89%}
+body::before,body::after,html::after{content:none!important}
+.hero.first,.hero.jobs{background:var(--grain),radial-gradient(112% 80% at 50% 113% in oklab,var(--dawn)),#050507;background-blend-mode:overlay,normal,normal}
+#clip{background:var(--grain),radial-gradient(112% 74% at 50% 113% in oklab,var(--dawn)),#050507;background-blend-mode:overlay,normal,normal;margin-top:0;border-radius:0;padding-bottom:clamp(150px,17vw,280px)}
+.promise{background:var(--grain),radial-gradient(112% 150% at 98% 114% in oklab,#FF6F1F 0%,#FF9A5C 10%,#FFD0B0 17%,#8FB2FF 26%,#2050FF 45%,#0A1FC4 72%,#081488 100%);background-blend-mode:overlay,normal}
+.cover.words{background:var(--grain),radial-gradient(130% 110% at 80% 120% in oklab,#FF8A3D 0%,#FFC9A3 9%,#7FA8FF 24%,#1C49FF 52%,#0A1FC4 100%);background-blend-mode:overlay,normal}
+#work{background:none}
+
+/* Opening */
+.first h1{font-size:clamp(56px,7.7vw,164px)}
+.first .feet{display:flex;justify-content:center;gap:clamp(12px,1.1vw,18px);margin:clamp(30px,4.6vh,52px) 0}.feet li{display:grid;place-items:center;width:clamp(46px,3.5vw,58px);aspect-ratio:1;border-radius:50%;corner-shape:squircle;background:#fff}.fix .feet li{border-radius:32%}.feet img{width:56%;height:56%;object-fit:contain}
+.first .btns .line{background:none;backdrop-filter:none;padding-inline:18px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}.first .btns .line:hover{background:none;color:#fff}
+
+.trust{border:0;padding-block:clamp(52px,5.4vw,88px)}.trust p{font-size:17px}.trust li{font-size:clamp(18px,1.4vw,22px)}.trust img{height:26px}.trust .word img{height:22px}
+.segs,.tags{display:none}
+.on .stage{background:#050507}.on .stage::after{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:overlay;opacity:.55;pointer-events:none}
+.lines p{z-index:2}
+
+/* Three numbers, plain */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,72px)}
+.stats .big{font-family:var(--serif);font-weight:300;font-variant-numeric:lining-nums;font-size:clamp(92px,11.4vw,220px);line-height:.85;letter-spacing:-.06em;margin-bottom:22px}
+
+/* The ring */
+.watch{margin:0}.orbit{--h:clamp(170px,18.6vw,350px)}.orbit.on{height:calc(var(--h)*1.7)}.on .ring{top:47%}.watch h2{margin-bottom:clamp(8px,2vw,34px)!important}
+.orbit.on::before{content:none}
+
+/* What you get: a list, not boxes */
+.gets li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 40px;padding:clamp(18px,1.9vw,32px) 0;border-top:1px solid rgba(255,255,255,.17)}.gets li:last-child{border-bottom:1px solid rgba(255,255,255,.17)}
+.gets b{font-family:var(--serif);font-weight:300;font-variant-numeric:lining-nums;font-size:clamp(38px,4.3vw,80px);line-height:1;letter-spacing:-.045em}.gets span{font-size:clamp(18px,1.5vw,23px);color:var(--soft);text-align:right}
+.promise{margin-top:clamp(84px,10vw,180px)}
+.steps{padding-top:0}.steps::before,.steps::after{content:none}.steps .n{font-size:clamp(72px,7vw,124px);margin-bottom:18px}
+
+.list{padding:0;background:none}.list.sq::after{content:none}#questions{background:#fff;padding-block:var(--gap)}
+form{background:rgba(5,5,7,.58);backdrop-filter:none}form.sq::after{content:none}form.bar{background:none}
+.sign{font-size:18px;color:var(--soft)}.close{align-items:start;row-gap:34px}.close form{grid-column:2;grid-row:1/3}
+.open li,.open .glow{background:#0B0D15;border:0}.open li::after,.glow::before{content:none!important}
+
+/* One calm entrance for everything */
+.js .fade{transform:translateY(28px);filter:none;transition:opacity 1.3s ease-out,transform 1.5s var(--film)}
+.js .fade>h2,.js .fade.in>h2{transform:none;transition:none}
+.js .fade .step{transform:none;transition:opacity 1.2s ease-out calc(.15s + var(--o)*130ms)}
+.js .first .hero-row{animation-delay:1.3s}
+
+@media(max-width:860px){
+ .first h1{font-size:clamp(52px,16.4vw,140px)}
+ .stats{grid-template-columns:1fr;gap:52px}.stats .big{font-size:112px;margin-bottom:12px}
+ .orbit{--h:clamp(170px,50vw,320px)}
+ .gets li{flex-direction:column}.gets span{text-align:left}
+ .steps{padding:0;gap:52px}.close form{grid-column:1;grid-row:auto}.sign{margin-top:-6px}#clip{padding-bottom:170px}
+}

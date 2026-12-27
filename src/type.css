@@ -1,0 +1,78 @@
+/* Type: one loud line per screen, few words, white on black. Motion is slower and heavier. Loads last */
+:root{--film:cubic-bezier(.22,.7,.12,1);--soft:#CBD3E8}
+h1,h2,h3,.big{font-weight:800;word-spacing:.07em}.lines p,.promise p{word-spacing:.07em}.goth{word-spacing:0!important}
+main{overflow-x:clip}
+h1{font-size:clamp(54px,9.8vw,204px);line-height:.88;letter-spacing:-.055em}
+h1 .goth{font-size:1em;line-height:.98;font-weight:700;letter-spacing:-.025em;background:none;color:#fff}
+h2{font-size:clamp(52px,9.4vw,176px);line-height:.9;letter-spacing:-.055em;max-width:9em}
+.sec>.fade>h2{margin-bottom:clamp(36px,5vw,84px)}
+h3{letter-spacing:-.045em}.films h3{font-size:clamp(40px,5.2vw,92px);line-height:.95}
+
+/* Hero */
+.lead{font-size:clamp(20px,1.7vw,28px);font-weight:500;line-height:1.2;margin-bottom:32px}
+.rotate{font:800 clamp(38px,4.2vw,76px)/1.35 var(--sans);letter-spacing:-.05em}
+.rotate span{display:flex;align-items:center;gap:.28em}
+.tag{display:grid;place-items:center;width:1.02em;height:1.02em;border-radius:.5em;corner-shape:squircle;background:#fff;flex:none}.tag img{width:.6em;height:.6em;object-fit:contain}.fix .tag{border-radius:.3em}
+.btn{font-weight:700;font-size:19px;letter-spacing:-.02em}
+.proof .big{font-size:clamp(64px,6.6vw,124px);letter-spacing:-.065em;margin-bottom:22px}
+.kw b,.kw span{display:block}.kw b{font-weight:750;font-size:clamp(22px,1.9vw,31px);line-height:1.1;letter-spacing:-.04em}.kw span{margin-top:6px;font-size:17px;line-height:1.3;color:var(--soft)}
+
+/* Numbers */
+.card{min-height:clamp(270px,28vw,460px)}.card .big{font-size:clamp(96px,10vw,184px);letter-spacing:-.07em;line-height:.85}
+.card .kw{font-size:inherit!important}
+
+/* Work */
+.cap strong{font-weight:700;font-size:clamp(18px,1.4vw,22px);letter-spacing:-.025em}.ico{width:24px;height:24px}
+.cap .hook{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#fff;font-weight:700;font-size:clamp(19px,1.45vw,23px);line-height:1.15;letter-spacing:-.035em}
+
+/* What you get */
+.tile h3{font-size:clamp(32px,3.1vw,56px);line-height:.95;font-weight:800}.tile:first-child h3{font-size:clamp(52px,6.4vw,116px);letter-spacing:-.055em}
+.tile p{margin-top:10px;font-size:clamp(18px,1.4vw,22px);font-weight:500;color:var(--soft)}.tile:first-child p{color:#fff}
+.promise p{font-size:clamp(46px,7.6vw,142px);line-height:.9;letter-spacing:-.055em}.promise .goth{display:block;margin-top:.12em;font-size:.72em;line-height:.98;letter-spacing:-.02em;font-weight:650}
+.promise .btns p{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+
+/* Steps, feeds */
+.steps .n{color:#fff;background:none}.steps h3{font-size:clamp(44px,5vw,88px);line-height:.95;margin-bottom:12px}.steps p:last-child{font-size:clamp(20px,1.6vw,25px);color:var(--soft)}
+.feeds h3{font-size:clamp(25px,2.1vw,36px)}.feeds p{font-size:18px;color:var(--soft)}
+
+/* White scene */
+.note>div{max-width:none}.note h2{font-size:clamp(46px,8vw,150px);line-height:.92;margin-bottom:36px!important;max-width:9.5em}.note p{font-size:clamp(19px,1.6vw,25px);font-weight:600}
+.qa summary{font-size:clamp(24px,2.7vw,44px);font-weight:750;letter-spacing:-.045em}.qa p{font-size:21px}
+
+/* Closing */
+.sec>.close>h2{font-size:clamp(52px,7.4vw,136px);line-height:.88}.close .goth{font-size:.98em;line-height:.98;color:#fff;margin-top:.08em}
+label{font-weight:700;letter-spacing:-.015em}
+
+/* Hiring */
+.jobs h1{margin-bottom:0}.open h2{font-size:clamp(38px,3.4vw,60px);line-height:.92}
+.keys{display:grid;gap:4px;font-weight:600;font-size:clamp(23px,1.9vw,31px);line-height:1.2;letter-spacing:-.035em;color:var(--soft)}
+.open .keys li{display:block;min-height:0;padding:0}.open p{color:#fff}
+
+/* Story captions */
+.lines p{font-size:clamp(38px,8.2vw,168px);font-weight:800;letter-spacing:-.055em;line-height:.9;bottom:clamp(40px,7vh,84px);white-space:nowrap}
+.lines p.goth{font-size:clamp(50px,9vw,184px);font-weight:700;letter-spacing:-.025em;line-height:.9}.lines p.mid{font-size:clamp(64px,13vw,260px)}
+.tags span{font-weight:750;font-size:clamp(18px,1.7vw,27px);letter-spacing:-.035em}
+.on.story{height:760vh;height:760svh}
+
+/* Slower, heavier motion */
+.js body::before,.js body::after{animation:bars 2.6s cubic-bezier(.8,0,.12,1) .35s backwards}
+.js h1 b{animation:focus 2.1s var(--film) .5s both}.js h1 span+span b{animation-delay:1s}
+@keyframes focus{from{transform:translateY(26%) scale(1.07);filter:blur(24px);opacity:0}}
+nav,nav.solid,nav:has([open]){animation:down 1.8s var(--film) .9s both}
+.js .hero-row{animation:soft 2s var(--film) 1.7s both}@keyframes soft{from{opacity:0;transform:translateY(30px);filter:blur(12px)}}
+.rotate .on,.rotate .out{transition:transform 1.3s var(--film)}
+.fan .item{transition:left 2.4s var(--film),top 2.4s var(--film),width 2.4s var(--film),transform 1.4s var(--film)}
+.js .fade{transform:translateY(60px);filter:blur(16px);transition:opacity 1.5s ease-out,filter 1.6s ease-out,transform 1.9s var(--film)}
+.js .fade .step{transform:translateY(54px) scale(.95);transition:opacity 1.3s calc(.2s + var(--o)*150ms),transform 1.8s var(--film) calc(.2s + var(--o)*150ms)}
+.js .fade>h2{transform:scale(1.07);transform-origin:0 100%;transition:transform 2.4s var(--film)}.js .fade.in>h2{transform:none}
+.cover img{transition:transform 2s var(--film)}
+
+@media(max-width:860px){
+ h1{font-size:clamp(50px,16.4vw,134px)}h2,.sec>.close>h2{font-size:clamp(52px,15.6vw,126px)}.note h2{font-size:clamp(46px,14vw,112px)}
+ .promise p{font-size:clamp(44px,13.4vw,108px)}.films h3{font-size:clamp(40px,12vw,84px)}
+ .proof .big{margin:0;font-size:58px}.proof .kw b{font-size:21px}
+ .steps h3{font-size:52px}.on.story{height:640vh;height:640svh}
+ .lines p{font-size:min(10.2vw,72px);bottom:46px}.lines p.goth{font-size:min(16vw,104px)}.lines p.mid{font-size:min(19vw,130px)}
+}
+@media(max-width:560px){.feeds h3{font-size:27px}.feeds p{margin-top:2px}}
+@media(prefers-reduced-motion:reduce){.js .fade>h2{transform:none}}

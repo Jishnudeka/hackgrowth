@@ -1,0 +1,5 @@
+[
+  { "role": "Clippers", "does": ["Find", "Cut", "Caption"], "send": "Send a clip you made." },
+  { "role": "Copywriters", "does": ["Opening lines", "Titles", "Posts"], "send": "Send something you wrote." },
+  { "role": "Content manager", "does": ["Plan", "Schedule", "Coordinate"], "send": "Send a page you have run." }
+]
