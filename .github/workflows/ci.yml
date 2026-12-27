@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ci-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Syntax check the serverless function
+        run: node --check api/clip.js
+      - name: Check the built pages exist
+        run: test -s dist/index.html && test -s dist/hiring.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Separate from the build group so a new push never cancels a running deploy.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      # Secrets cannot be read in a job-level "if", so later steps use this output.
+      - name: Check for Vercel secrets
+        id: gate
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "Vercel secrets not set, skipping deploy."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::VERCEL_TOKEN is set but VERCEL_ORG_ID or VERCEL_PROJECT_ID is missing."
+            exit 1
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Pull Vercel project settings
+        if: steps.gate.outputs.enabled == 'true'
+        run: npx --yes vercel@69 pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Build
+        if: steps.gate.outputs.enabled == 'true'
+        run: npx --yes vercel@69 build --prod --token="$VERCEL_TOKEN"
+      - name: Deploy to production
+        if: steps.gate.outputs.enabled == 'true'
+        run: npx --yes vercel@69 deploy --prebuilt --prod --token="$VERCEL_TOKEN"
