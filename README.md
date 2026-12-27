@@ -16,11 +16,11 @@ The finished site is written to `dist/`.
 | Path | What it is |
 |---|---|
 | `build.mjs` | Page text and layout, and the script that builds the site |
-| `content/site.json` | Brand name and booking link |
+| `content/site.json` | Brand name, web address (used in share tags, sitemap and robots.txt) and booking link |
 | `content/work.json` | Videos shown on the site |
 | `content/logos.json` | Partner logos |
 | `content/jobs.json` | Roles on the hiring page |
-| `src/` | Styles, scripts and the logo |
+| `src/` | Styles, scripts, the logo, `favicon.ico` and the share image `og.jpg` |
 | `api/clip.js` | Saves contact and hiring form entries to private Vercel Blob storage |
 | `vercel.json` | URL settings |
 

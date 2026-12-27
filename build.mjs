@@ -8,7 +8,7 @@ const read = (f) => JSON.parse(readFileSync(`content/${f}.json`));
 const work = read("work"), logos = read("logos"), jobs = read("jobs");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const url = (s) => { if (s && !/^(https:\/\/|\/)/.test(s)) throw new Error(`Bad link in content: ${s}`); return esc(s); };
-const B = esc(site.brand);
+const B = esc(site.brand), base = url(site.url);
 const call = `<a class="btn hot" ${site.bookingUrl ? `href="${url(site.bookingUrl)}"` : `href="#clip" data-call`}>Book a call</a>`;
 
 // Official platform icons, from the Logos and Simple Icons packages
@@ -61,10 +61,16 @@ const assets = ["styles.css", "theme.css", "story.css", "light.css", "type.css",
 const ver = createHash("sha1").update(assets.map((f) => readFileSync(`src/${f}`)).join("") + logo).digest("hex").slice(0, 8);
 const tags = (end, make) => assets.filter((f) => f.endsWith(end)).map((f) => make(`/${f}?v=${ver}`)).join("");
 
-const page = ({ title, about, at = "", cls = "", js = assets.filter((f) => f.endsWith(".js")) }, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><meta name="description" content="${about}">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:type" content="website"><meta name="theme-color" content="#050507">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=${ver}">
+const keywords = "HackGrowth, Hackyard, developer marketing, developer adoption, devtools launch, product launch video, developer community, builder challenge, product feedback, launch content, short-form clips, founder posts";
+const card = `${B}: get real developers building with your product`;
+
+const page = ({ title, about, path = "/", at = "", cls = "", js = assets.filter((f) => f.endsWith(".js")) }, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title><meta name="description" content="${about}"><meta name="keywords" content="${keywords}"><link rel="canonical" href="${base}${path}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:type" content="website"><meta property="og:url" content="${base}${path}"><meta property="og:site_name" content="${B}">
+<meta property="og:image" content="${base}/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${card}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@joinHackyard"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${about}"><meta name="twitter:image" content="${base}/og.jpg"><meta name="twitter:image:alt" content="${card}">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=${ver}">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://i.ytimg.com"><link rel="preload" href="/fonts/serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>${tags(".css", (f) => `<link rel="stylesheet" href="${f}">`)}
 <script>document.documentElement.classList.add("js")</script></head><body${cls}>
 <a class="skip" href="#main">Skip to content</a>
@@ -72,7 +78,7 @@ const page = ({ title, about, at = "", cls = "", js = assets.filter((f) => f.end
 ${body}<footer><p>Part of Hackyard</p><a href="/hiring">Hiring</a><a href="https://hackyard.org">hackyard.org</a><a href="https://x.com/joinHackyard">x.com/joinHackyard</a><a href="https://linkedin.com/company/joinhackyard">linkedin.com/company/joinhackyard</a><a href="https://instagram.com/the.hackyard">instagram.com/the.hackyard</a></footer>
 ${js.map((f) => `/${f}?v=${ver}`).map((f) => `<script src="${f}" defer></script>`).join("")}</body></html>`;
 
-const home = page({ title: `${B}: get real developers building with your product`, about: desc }, `<main id="main">
+const home = page({ title: card, about: desc }, `<main id="main">
 <section class="hero first" id="top"><canvas id="burst" aria-hidden="true" data-covers="${esc(JSON.stringify(flying))}"></canvas><div class="core"><h1><span><b>Get ${circled("real developers")}</b></span> <span><b>building with your product</b></span> <span><b><em>in three weeks.</em></b></span></h1>
 <div class="hero-row"><p class="lead">${desc}</p><ul class="feet">${names.map((n) => `<li><img src="${iconOf(n)}" alt="${n}"></li>`).join("")}</ul>
 <div class="btns">${call}<a class="btn line" href="#work">See our work</a></div></div></div></section>
@@ -99,7 +105,7 @@ ${[["Plan", "We agree on the feature and set the challenge."], ["Build", "Develo
 <dialog id="player" aria-label="Video player"><div id="stage" class="sq"></div><form method="dialog" class="bar" style="padding:14px 0 0;border:0;background:none"><a id="yt-link" href="#" target="_blank" rel="noopener">Open on YouTube</a><button class="btn line">Close</button></form></dialog>
 `);
 
-const hiring = page({ title: `Hiring: ${B}`, about: "HackGrowth is hiring clippers, copywriters and a content manager.", at: "/", cls: ' class="jobpage"', js: ["app.js", "motion.js"] }, `<main id="main">
+const hiring = page({ title: `Hiring: ${B}`, about: "HackGrowth is hiring clippers, copywriters and a content manager.", path: "/hiring", at: "/", cls: ' class="jobpage"', js: ["app.js", "motion.js"] }, `<main id="main">
 <section class="hero jobs"><h1><span><b>We're ${circled("hiring")}</b></span> <span><b><em>Make video with us.</em></b></span></h1></section>
 <section class="sec"><ul class="open fade">${jobs.map((j, i) => `<li class="glow sq step" style="--o:${i}"><h2>${esc(j.role)}</h2><ul class="keys">${j.does.map((d) => `<li>${esc(d)}</li>`).join("")}</ul><p>${esc(j.send)}</p><a class="btn hot" href="#clip" data-role="${esc(j.role)}">Apply</a></li>`).join("")}</ul></section>
 <section class="sec" id="clip"><div class="fade close"><h2>Pick a job. <em>Show us your work.</em>${loop}</h2>
@@ -114,6 +120,32 @@ writeFileSync("dist/index.html", curly(home));
 writeFileSync("dist/hiring.html", curly(hiring));
 writeFileSync("dist/logo.svg", tint(":root{color:#fff}"));
 writeFileSync("dist/favicon.svg", tint(":root{color:#050507}@media(prefers-color-scheme:dark){:root{color:#fff}}"));
+for (const f of ["og.jpg", "favicon.ico"]) copyFileSync(`src/${f}`, `dist/${f}`);
+
+// For search engines and AI assistants. The web address comes from content/site.json
+writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`);
+writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/hiring"].map((p) => `  <url><loc>${base}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+const llms = `# ${site.brand}
+
+> ${desc} Part of Hackyard.
+
+## Pages
+
+- [Home](${base}/): what you get, how it works, past work and the contact form
+- [Hiring](${base}/hiring): open roles (${jobs.map((j) => j.role).join(", ")})
+
+## Questions
+
+${qa.map(([q, a]) => `### ${q}\n\n${a}`).join("\n\n")}
+
+## Links
+
+- [Hackyard](https://hackyard.org)
+- [X](https://x.com/joinHackyard)
+- [LinkedIn](https://linkedin.com/company/joinhackyard)
+`;
+for (const f of ["llms.txt", "llm.txt"]) writeFileSync(`dist/${f}`, llms);
+
 mkdirSync("dist/icons");
 for (const [k, v] of Object.entries(icons)) writeFileSync(`dist/icons/${k}.svg`, v);
 
